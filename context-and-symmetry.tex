@@ -1,0 +1,185 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,lmodern,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[margin=0.96in,top=0.98in,bottom=0.93in,headheight=22pt,headsep=16pt,footskip=29pt]{geometry}
+\definecolor{ink}{HTML}{182E40}
+\definecolor{teal}{HTML}{00675F}
+\definecolor{slate}{HTML}{486072}
+\definecolor{pale}{HTML}{EAF5F2}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Reachability in a discrete light cone | Literature review and symmetry test},pdfauthor={Mike Rotella, with OpenAI ChatGPT assistance}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{teal}\sffamily\small\bfseries DISCRETE GEOMETRY}
+\fancyhead[R]{\color{slate}\sffamily\small Exploratory work \enspace / \enspace 16 December 2026}
+\fancyfoot[L]{\color{slate}\sffamily\small Restricted traces \quad$\cdot$\quad Mike Rotella with ChatGPT assistance}
+\fancyfoot[R]{\color{teal}\sffamily\small\bfseries \thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .45pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.10}
+\raggedbottom
+\newcommand{\sect}[2]{\pdfbookmark[1]{#2}{s#1}{\color{teal}\sffamily\bfseries\Large #1\quad #2\par}\vspace{3pt}}
+\newcommand{\head}[1]{\par{\color{teal}\sffamily\bfseries #1}\enspace}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}#1}}\par\endgroup}
+\newcommand{\rr}{\mathbf r}
+\newcommand{\sphe}{S^2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\refitem}[3]{\par\noindent\hangindent=1.65em\hangafter=1\makebox[1.65em][l]{\textbf{[#1]}}#2\space #3}
+
+\newcommand{\itemref}[4]{\par{\sffamily\bfseries\color{teal}[#1] \href{#3}{#2}}\par\nopagebreak\vspace{-2pt}#4\par}
+\begin{document}\color{ink}
+\pdfbookmark[1]{A six-unit example}{opening}
+{\fontsize{23}{26}\selectfont\bfseries Reachability in a discrete light cone\par}
+{\color{teal}\sffamily\bfseries Mike Rotella\enspace $\cdot$\enspace Exploratory work with OpenAI's ChatGPT\par}
+{\large Literature review and symmetry analysis\par}
+\vspace{4pt}
+Start at the origin. Each move uses $m$ units of time and covers exactly $m$ units of distance in some permitted direction. Two moves in the same direction stay on the light cone. Turning or doubling back can put the endpoint inside it. The question is which points can be reached exactly.
+
+\head{The rule we chose.} Choose two complex numbers $u,v$ with integer real and imaginary parts. A move has coordinates $(T,X,Y,Z)$ given by
+\[
+ T=|u|^2+|v|^2,\qquad X+iY=2u\bar v,\qquad Z=|u|^2-|v|^2 .
+\]
+Then $X^2+Y^2+Z^2=T^2$. Permit a move only if its $T$ is $1$, a power of $2$ or a power of $5$. Allow repeated moves and add their coordinates. The sum can have \emph{any} integer time $T\ge0$. Here time is the mathematical trace coordinate, measured in units with light speed one.
+
+\begin{center}
+\includegraphics[width=0.95\linewidth]{section6.pdf}
+\end{center}
+\head{Why the cross is missing.} At total time six, the only step times available are $1,2,4,5$. Their respective maximum values of $|X|+|Y|$ are $0,2,4,4$. To check, the only nonzero splits of $m$ into two positive Gaussian norms are $1+1$ for two, $2+2$ for four, and $1+4$ for five, up to order. In each case $2u\bar v$ is purely real or purely imaginary. Each step therefore satisfies $|X|+|Y|\le m$. The triangle inequality limits the whole path to six, while $(4,4,0)$ requires eight.
+
+\head{Check every dot.} All remaining grid points in this section have $|X|+|Y|\le6$. Trace-two moves supply $\pm2$ in either horizontal direction. Opposite unit moves along $Z$ use up any even time left over. Thus all 25 dots are reached. This is one planar cut of the three-dimensional ball at $T=6$.
+\newpage
+\sect{1}{What the proposed bounds say}
+The matrix language is useful for comparing with earlier work. Write
+\[
+ H=\begin{pmatrix}A&x+iy\\x-iy&B\end{pmatrix},
+ \quad T=A+B,\quad \rr=(2x,2y,A-B),\quad
+ 4\det H=T^2-\norm{\rr}^2.
+\]
+Here $A,B,x,y$ are integers. Each allowed step is $ww^*$ where $w=(u,v)^{\mathsf t}$ and the star denotes conjugate transpose. At fixed $T$, the candidates are the positive semidefinite matrices, equivalently the points of the ball $\norm{\rr}\le T$ with $X,Y$ even and $Z\equiv T\pmod 2$.
+
+\head{Two different questions.} A hole is a candidate with no permitted decomposition. Its depth $D=T-\norm{\rr}$ measures the distance inward from the surface at that time. Let $M(T)$ be the greatest such depth, zero when there are no holes, and let $N(T)$ count the holes. The technical note proposes, for all sufficiently large integer $T$,
+\panel{\[
+ \tfrac38\log T-O(1)\ \le\ M(T)\ \le\ 144\sqrt T ,
+ \qquad
+ cT^2\log T\ \le\ N(T)\ \le\ CT^2(\log T)^2 .
+\]
+Here $c,C>0$ are fixed constants. Logs are natural. The elementary argument gives about $0.30576$. Recovering digits at exact trace raises the lower coefficient to $3/8$.}
+
+\head{What grows and what shrinks.} The deepest hole moves arbitrarily far from the boundary in grid units, yet $M(T)/T$ tends to zero. There are about $(\pi/6)T^3$ candidates. The fraction missing tends to zero even as the number missing grows. At $T=128$ the program gives 228,576 missing among 1,097,917 candidates, about 20.8\%. This one slice cannot establish an asymptotic rate.
+
+\head{Why the lower bound works.} Pick a unit direction $e$. A step in direction $d$ spends $m$ units of time and gains $m(e\cdot d)$ along that axis. The loss is always nonnegative and adds exactly over steps. A point near the surface in direction $e$ permits little loss. The draft counts combinations with small loss by weighting them exponentially. Multiple combinations may land on the same point, so this count is an upper bound on the number of reached points.
+
+The key estimate averages the logarithm of a counting product over $e$. Each power of five contributes equally to a sum of reciprocal step traces once redundant steps are removed. The inventory grows too slowly to fill every shallow region. The basic lower estimate needs no randomness assumption.
+
+For a reduced inventory the sum of $1/m$ over steps up to $T\ge2$ is $4+\frac85\lfloor\log_5 T\rfloor$. The same counting proof gives a logarithmic obstruction for any inventory on this cone with that reciprocal sum bounded by a constant times $\log T$. The lower estimate alone cannot distinguish prime powers from all other sparse choices.
+
+\head{Why the upper bound is different.} A theorem about rotations supplies steps close to each desired direction. Subtracting suitable steps reduces the problem to a smaller trace until simple moves suffice. The total-count argument allows exceptional directions. Only the count bounds differ by one logarithmic factor. The worst-depth bounds remain much farther apart.
+
+\newpage
+\sect{2}{Which observer's clock sets the rule?}
+A future time orientation tells us which way along the cone is forward. Two observers moving relative to one another can agree on that orientation while assigning different durations to the same displacement. A \emph{preferred frame} appears when the rule for deciding what can happen singles out one of those time measurements.
+
+\head{Test a change of observer.} Take $s=(X+Y)/\sqrt2$ and leave $(X-Y)/\sqrt2$ and $Z$ fixed. A rotation-free Lorentz boost along this diagonal sends
+\[
+ T'=3T+2\sqrt2\,s,\qquad s'=2\sqrt2\,T+3s .
+\]
+It preserves the interval because $3^2-(2\sqrt2)^2=1$. In the original coordinates,
+\[
+ \begin{aligned}
+ T'&=3T+2X+2Y, & X'&=2T+2X+Y,\\
+ Z'&=Z,         & Y'&=2T+X+2Y .
+ \end{aligned}
+\]
+The boost preserves $X,Y$ even and $T\equiv Z\pmod 2$. So does its inverse, obtained by reversing the signs of the time--space cross terms. Even the underlying grid survives this change of observer.
+
+\panel{\textbf{One displacement, two answers from the fixed rule.}
+\[
+ (T,X,Y,Z)=(2,0,0,0)\quad\longmapsto\quad(6,4,4,0).
+\]
+The first endpoint is reached by opposite moves $(1,0,0,1)$ and $(1,0,0,-1)$. Its image is the hole on page 1. Both are future timelike. Both have squared interval $4$.}
+
+\head{What fails.} The two observers agree on causal order. If each applies the same numerical list of allowed step times to their \emph{own} time coordinate, they disagree about reachability. For instance, each of the original unit steps now has duration three. Page 1 excludes every alternative decomposition too. Transforming an extra reference clock along with the coordinates keeps descriptions consistent. The clock then remains part of the model.
+
+The images of the opposite unit steps have $(T,X,Y,Z)=(3,2,2,\pm1)$. Their Gaussian pairs are $(1+i,1)$ and $(1,1-i)$. Both are valid Gaussian steps if the restriction on individual times is removed. Their sum is exactly the missing point.
+
+\head{What survives at large scales.} Under the proposed $144\sqrt T$ upper bound, the reached positions divided by $T$ approximate the entire unit ball to within $144/\sqrt T+4/T$ for sufficiently large $T$. To see this, move any target in the radius-$T$ ball inward only as far as needed to achieve depth $144\sqrt T+2$, then round to the parity lattice within $\sqrt3$. The result is reachable. The relative error vanishes.
+
+The limiting cone has Lorentz symmetry. This statement describes which positions can be approximated. It supplies no particle dynamics, quantum amplitudes, probabilities, curvature or law of gravitation. The finite arithmetic rule retains the preferred time direction.
+\newpage
+\sect{3}{An exact symmetry test using only addition}
+\textbf{Additional deduction for review.} Write $S$ for the set of reachable matrices under addition. Every additive bijection $f:S\to S$ preserves the trace. In fact there are precisely 16 such symmetries, eight if we require proper spatial rotations. The argument here is separate from the count estimates. It needs no estimate on the distribution of directions.
+
+\head{Which steps cannot be split?} Call a nonzero element an atom if it is not a sum of two nonzero elements. A bijection preserving addition permutes the atoms. Any atom must be one step. If a step has trace divisible by four, the four real components of its Gaussian column are all odd or all even by reduction modulo four. Both entries are divisible by $1+i$, so the step is twice a permitted step. Thus atom traces belong to
+\[
+ \mathcal H=\{1,2,5,25,125,\ldots\}.
+\]
+The diagonal matrices $U,V$ with a single one on the diagonal are the trace-one atoms. The trace-two atoms have both diagonals one and off-diagonal one of $1,-1,i,-i$. Take either opposite pair $P,P'$ in this list. Then $P+P'=2(U+V)$.
+
+\head{Recover the clock from that relation.} Denote the traces of the four images by $u,v,p,p'$. They lie in $\mathcal H$ and obey $p+p'=2(u+v)$. Write $m=\max(u,v)$. If $m\ge5$, the sum lies strictly above $2m$ and at most $4m$. This is impossible. The next value of $\mathcal H$ above $m$ is $5m$, so both summands would be at most $m$. If $u=v=2$, no two allowed atom traces sum to eight.
+
+In the remaining mixed case $\{u,v\}=\{1,2\}$, each horizontal pair would have image traces one and five, the only way to make six. The two disjoint pairs and the vertical atom of image trace one would need three distinct images at trace one. Only two such atoms exist, contradicting injectivity.
+\[
+ \underbrace{1+5}_{\text{first pair}}=2(1+2)
+ =\underbrace{1+5}_{\text{second pair}} .
+\]
+Thus $u=v=1$. For each horizontal pair the only way to sum to four is $p=p'=2$. The map permutes the two vertical directions and the four horizontal directions, preserving opposite pairs. These six steps generate the full lattice as a group, since subtracting $U+V$ from two horizontal steps gives the two off-diagonal basis elements. Additivity extends uniquely to differences by cancellation. Hence these images determine the entire map.
+
+\head{Count and realize them.} There are two vertical choices and $4\cdot2$ horizontal choices. All 16 work. Gaussian unit multiplication on the first column entry, conjugation of both entries, and exchanging entries realize all signed permutations of $X,Y$ and independent reversal of $Z$. Half preserve spatial orientation. Every one fixes $T$, so none is a nontrivial boost.
+
+\panel{\textbf{Why this is stronger than the example.} Even if the coordinates were erased and only the table of which sums equal which other sums remained, no additive relabeling could exchange different time levels. The trace is intrinsic to these addition rules.}
+
+\newpage
+\sect{4}{Earlier work on integer cones and symmetry}
+The closest prior results fall into two classes. Some describe which integer points a larger set of moves can generate. Others describe the symmetries of the underlying space before the trace rule is introduced. The headings link to the sources.
+
+\itemref{1}{A. Schild (1949) \enspace Discrete Space-Time and Integral Lorentz Transformations}{https://doi.org/10.4153/CJM-1949-003-4}{\emph{Canadian Journal of Mathematics} 1, 29--47, especially p.~30 and \S\S4, 7. Schild proposes trajectories made from successive lightlike lattice segments and studies equivalence of integer null lines. This is a close historical antecedent to the motivating picture. He uses a cubic spacetime lattice and a different rule for permitted motions.}
+
+\itemref{2}{M. Belolipetsky and J. Mcleod \enspace Reflective and quasi-reflective Bianchi groups}{https://arxiv.org/pdf/1210.2759\#page=5}{Section 3, equation (1), describes the determinant form on Hermitian matrices and the action $H\mapsto gHg^*/|\det g|$ preserving the cone. The Gaussian case gives exactly the ambient matrix lattice here. Its symmetries need not preserve the permitted step traces. See also \href{https://doi.org/10.4153/CMB-2015-066-4}{Jensen and Pommerenke (2016)} on integral Lorentz transformations.}
+
+\itemref{3}{M.-H. Kim and P.-S. Park (2010) \enspace 2-universal Hermitian lattices}{https://arxiv.org/pdf/0810.1342\#page=6}{\href{https://doi.org/10.1007/s11139-010-9230-9}{\emph{The Ramanujan Journal} 22, 139--151}. Theorem 2 over the Gaussian integers means that every positive definite integral binary Hermitian matrix is $XX^*$ for a $2\times3$ Gaussian matrix $X$. Its three columns give at most three unrestricted rank-one steps. Restricting the trace of each outer product changes this question substantially.}
+
+\itemref{4}{J. A. De Loera, B. Marsters, L. Xu and S. Zhang \enspace Integer Points in Arbitrary Convex Cones}{https://arxiv.org/pdf/2403.09927\#page=4}{Theorem 2 of arXiv:2403.09927 treats generation of the full integer second-order cone in dimensions 3 through 10 using a group action. Here the lattice has specific parity constraints and the model permits addition alone.}
+
+\head{A consequence for changing the rules.} Suppose an additive set of positive semidefinite lattice matrices contains zero and the unit step $U$ and is invariant under $H\mapsto gHg^*$ for every determinant-one Gaussian integer matrix $g$. Then it contains \emph{every} positive semidefinite lattice matrix. This is an elementary comparison with [2] and [3].
+
+Indeed, any coprime Gaussian column can be completed to such a $g$ by B\'ezout, so its outer product is an image of $U$. A common factor $h$ gives $|h|^2$ copies of the reduced outer product. Now [3] fills the positive definite interior. For a nonzero rank-one matrix $H$, divide a nonzero column by its Gaussian gcd to get $w$. Then $H=\lambda ww^*$ for $\lambda>0$. A Gaussian row $b$ with $bw=1$ gives $\lambda=bHb^*\in\Z$. Repetition fills this boundary point as well. The empty sum supplies zero.
+
+\panel{\textbf{The tradeoff.} On this lattice, requiring the full Gaussian determinant-one symmetry while keeping addition and a single unit move removes all holes. This conclusion concerns this specific family of models.}
+
+\newpage
+\sect{5}{Earlier work on counting and covering}
+\itemref{5}{K. Kaveh and A. G. Khovanskii (2012) \enspace Approximation of a semigroup}{https://annals.math.princeton.edu/wp-content/uploads/annals-v176-n2-p05-p.pdf\#page=12}{\emph{Newton-Okounkov bodies, semigroups of integral points, graded algebras and intersection theory}, Theorem 1.6. The draft's permitted directions are dense by the sphere estimate and the axial steps generate the lattice as a group. Hence every region $\norm{\rr}\le(1-\epsilon)T$ with fixed $0<\epsilon<1$ is eventually filled. This already implies $M(T)=o(T)$ and $N(T)=o(T^3)$. Their result for a fixed inner cone gives no rate here as $\epsilon$ shrinks.}
+
+\itemref{6}{A. Takemura and R. Yoshida \enspace A generalization of the integer linear infeasibility problem}{https://arxiv.org/pdf/math/0603108\#page=4}{Section 2 describes holes for a matrix with finitely many generating columns. Our inventory is infinite. We count missing lattice points relative to the \emph{closed} cone. A missing boundary ray might have no reachable positive multiple. This distinction does not affect the lower count, which the draft also establishes strictly inside the cone.}
+
+\itemref{7}{I. B\'ar\'any, J. Bureaux and B. Lund (2018) \enspace Convex cones, integral zonotopes, limit shape}{https://arxiv.org/pdf/1610.06400\#page=8}{Sections 4.1 and 4.5, especially (4.3)--(4.5), give the multiset product, its logarithmic expansion and an endpoint counting argument. The draft truncates to sparse boundary generators, averages the logarithm over testing directions and compares against a rounded region of target points. Those operations are the part to compare for priority.}
+
+\itemref{8}{A. Lubotzky, R. Phillips and P. Sarnak (1987, 1988) \enspace Spectral tools}{https://doi.org/10.1002/cpa.3160400402}{\emph{Hecke operators and distributing points on $S^2$. II}, (2.1), (2.4)--(2.5) and Theorem 2.1, records Jacobi's four-square count and supplies the six-rotation spectral bound. The same authors' \href{https://doi.org/10.1007/BF02126799}{\emph{Ramanujan graphs}}, \S5, (5.2)--(5.4), uses a first-kind Chebyshev polynomial to infer coverage from spectral control. The latter is a direct precedent for the technique.}
+
+\itemref{9}{O. Parzanchevski and P. Sarnak \enspace Super-Golden-Gates for PU(2)}{https://arxiv.org/pdf/1704.02106\#page=10}{Section 3, Proposition 3.1, (3.3) and Corollary 3.2 give the missed-volume estimate and passage to worst-case coverage by a half-radius argument. The draft adapts this reasoning to a signed operator on the sphere. These authors deserve explicit credit at the covering step.}
+
+\itemref{10}{C. Burrin and M. Gr\"obner \enspace Rational points on the sphere}{https://arxiv.org/pdf/2502.17678\#page=2}{\emph{Equidistribution, covering radius, and Diophantine approximation for rational points on the sphere}, v2, Theorems 1.2, 1.4 and Corollary 1.3, separates typical from uniform small-cap estimates. Their full primitive set of fixed odd denominator differs from our parity class, which can include smaller denominators. Their angular counts do not directly count sums at exact trace.}
+
+\head{How these results enter the note.} Our note adapts the product and covering arguments to count exact additive endpoints. The numerical check uses the classical edge formula for mean width, as recorded by \href{https://doi.org/10.1080/10586458.2021.1980459}{Akopyan, Edelsbrunner and Nikitenko (2025)}, p.~338. Their random-polytope results do not imply the desired bound for these deterministic directions.
+
+\newpage
+\sect{6}{Physics, provenance and the remaining question}
+\itemref{11}{W. N. Polyzou (2019) \enspace Lorentz transformations of Hermitian matrices}{https://homepage.physics.uiowa.edu/~wpolyzou/papers/reps/representations_6.pdf\#page=9}{\emph{Representations of relativistic particles of arbitrary spin in Poincar\'e, Lorentz, and Euclidean covariant formulations of relativistic quantum mechanics}, (53)--(57), (75)--(83). These equations give the familiar determinant and boost correspondence, up to sign and scale conventions. Our choice $T=\operatorname{tr}H$ gives $4\det H$ as the squared interval.}
+
+\itemref{12}{L. Bombelli, J. Henson and R. D. Sorkin \enspace Discreteness without symmetry breaking}{https://arxiv.org/pdf/gr-qc/0605006\#page=4}{Theorem 1 excludes a measurable, Lorentz-equivariant way of extracting a preferred timelike direction from a Poisson sprinkling in Minkowski spacetime. This is a useful comparison. The deterministic lattice and allowed traces here have much more structure than such a random sprinkling. Discreteness alone does not explain the result on page 4.}
+
+\itemref{13}{H. A. Weldon (2003) \enspace Thermal field theory and generalized light front quantization}{https://arxiv.org/pdf/hep-ph/0302147\#page=2}{Equation (1.4b) uses the timelike four-velocity of a heat bath. In our calculation the cost $m(1-e\cdot d)$ pairs a step with a \emph{null} testing vector $(1,e)$. The factor $(1-\exp(-\beta\,\mathrm{cost}))^{-1}$ arises from unrestricted repetition. We tune $\beta$ to bound a count. No measured temperature or photon state follows from that identity.}
+
+\itemref{14}{OpenAI (2026) \enspace Arithmetic tensor geometry and related preprints}{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md}{The cited manuscript concerns the cost of sharing tensor indices, with Euclidean and divisibility errors. The \href{https://github.com/openai/math/blob/main/history.md}{December 14 release} discusses applications to sums of powers. The earlier \href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md}{Euclidean paper} describes sites in a real Hilbert space, with no three-dimensional ceiling. These works motivated the conversation. No theorem from them is used in the draft or the symmetry proof.}
+
+\head{Scope of the search.} This targeted review examined public papers, preprints and their references under integer Lorentz transformations, Gaussian Hermitian universality, semigroup holes, vector partitions, Hecke orbits and spherical covering. It did not exhaust every database, language, unpublished proof or equivalent formulation. The particular restricted-trace estimates, parity reduction and elementary symmetry classification were not located in the sources reviewed. No priority is claimed.
+
+\panel{\textbf{The remaining question.} Does $N(T)=O(T^2\log T)$? Sections 5--8 of the technical note reduce the problem to the boundedness of the running average of the angular errors $A_k$. A bound at $T=5^K$ alone would also suffice. Section 9 explains why a uniform bound in every direction fails. The average remains unresolved.}
+
+{\small\color{slate}Mike Rotella initiated this investigation. OpenAI's ChatGPT helped define the model and developed the proposed proofs, computations, literature review and text. Mike Rotella has not independently checked the mathematics. The work is exploratory and has received no independent human proof check or peer review.}
+
+\end{document}
