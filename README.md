@@ -85,3 +85,7 @@ Mike Rotella initiated the investigation, posed the motivating question about ar
 The technical note credits the rotation estimates and polynomial methods of Lubotzky, Phillips and Sarnak, covering arguments of Parzanchevski and Sarnak, and vector-partition methods of Bárány, Bureaux and Lund. It discusses earlier semigroup results of Kaveh and Khovanskii and cites the mean-width formula recorded by Akopyan, Edelsbrunner and Nikitenko. The companion gives a targeted literature review. Other relevant work may exist under different terminology.
 
 Arithmetic tensor geometry motivated the initial discussion. No theorem from it enters these arguments. The restriction on trace singles out a preferred clock. The model makes no claim about real photons, quantum dynamics or gravity.
+
+## Sharing
+
+This work is shared in the spirit of open mathematical inquiry. Readers are encouraged to reproduce, challenge, correct, extend, or discard any of the arguments presented here. No claim of mathematical priority is made.
